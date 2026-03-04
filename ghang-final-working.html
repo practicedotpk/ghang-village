@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ghang - A proud village in Sheikhupura District, Punjab, Pakistan">
+    <title>Ghang Village | Sheikhupura, Punjab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #1a4d2e;
+            --accent-gold: #d4a574;
+            --accent-mustard: #f4d03f;
+            --earth-brown: #8b6f47;
+            --cream: #faf8f3;
+            --text-dark: #1a1a1a;
+            --text-light: #ffffff;
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --shadow-xl: 0 40px 80px rgba(0, 0, 0, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(244, 208, 63, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(212, 165, 116, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body.urdu {
+            direction: rtl;
+            text-align: right;
+        }
+
+        /* ============ TYPOGRAPHY ============ */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 900;
+            color: var(--primary-green);
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 800;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-mustard), var(--accent-gold));
+            border-radius: 2px;
+            animation: expandWidth 1s ease-out forwards;
+        }
+
+        body.urdu h2::after {
+            right: 0;
+            left: auto;
+        }
+
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 60px; }
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: #444;
+            letter-spacing: 0.3px;
+        }
+
+        /* ============ HEADER ============ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(26, 77, 46, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(244, 208, 63, 0.2);
+            animation: slideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text-light);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            animation: bounce 3s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        nav {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: linear-gradient(90deg, var(--accent-mustard), var(--accent-gold));
+            transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .lang-toggle {
+            background: linear-gradient(135deg, rgba(244, 208, 63, 0.2), rgba(212, 165, 116, 0.2));
+            border: 1.5px solid var(--accent-mustard);
+            color: var(--accent-mustard);
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            letter-spacing: 0.5px;
+        }
+
+        .lang-toggle:hover {
+            background: var(--accent-mustard);
+            color: var(--primary-green);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(244, 208, 63, 0.3);
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            padding-top: 100px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a4d2e 0%, #0f3a23 50%, #2d6a4f 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(244, 208, 63, 0.15) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: 10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+            animation: float 25s ease-in-out infinite reverse;
+            border-radius: 50%;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(30px) translateX(20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+            padding: 3rem 2rem;
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 8px 20px rgba(0, 0, 0, 0.3);
+            animation: scaleUp 1s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        @keyframes scaleUp {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--accent-mustard);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+            animation: fadeInUp 1s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+
+        .cultural-decorative {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+            opacity: 0;
+        }
+
+        .cultural-decorative span {
+            font-size: 2.5rem;
+            animation: bounce 4s ease-in-out infinite;
+        }
+
+        .cultural-decorative span:nth-child(2) { animation-delay: 0.2s; }
+        .cultural-decorative span:nth-child(3) { animation-delay: 0.4s; }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.7s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            padding: 1.1rem 3rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-mustard), var(--accent-gold));
+            color: var(--primary-green);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(244, 208, 63, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-mustard);
+            border: 2px solid var(--accent-mustard);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-mustard);
+            color: var(--primary-green);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(244, 208, 63, 0.4);
+        }
+
+        /* ============ STATS SECTION ============ */
+        .stats {
+            padding: 5rem 3rem;
+            background: linear-gradient(135deg, var(--cream) 0%, #fff9f0 100%);
+            position: relative;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-mustard), transparent);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: var(--text-light);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid rgba(244, 208, 63, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-mustard), var(--accent-gold));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent-mustard);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: bounce 3s ease-in-out infinite;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: #888;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ============ ABOUT SECTION ============ */
+        .about {
+            padding: 6rem 3rem;
+            background: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(244, 208, 63, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-image {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, var(--primary-green) 0%, #0f3a23 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.03) 10px, rgba(255,255,255,0.03) 20px);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border: 2px solid rgba(244, 208, 63, 0.3);
+            border-radius: 15px;
+        }
+
+        .about-text h2 {
+            margin-bottom: 2rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #555;
+        }
+
+        .about-text strong {
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .quote {
+            background: linear-gradient(135deg, rgba(244, 208, 63, 0.1), rgba(212, 165, 116, 0.1));
+            border-left: 4px solid var(--accent-mustard);
+            padding: 2rem;
+            border-radius: 10px;
+            font-style: italic;
+            color: var(--earth-brown);
+            font-size: 1.1rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .quote::before {
+            content: '"';
+            position: absolute;
+            top: -15px;
+            left: 15px;
+            font-size: 4rem;
+            color: var(--accent-mustard);
+            opacity: 0.3;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ============ INFRASTRUCTURE SECTION ============ */
+        .infrastructure {
+            padding: 6rem 3rem;
+            background: linear-gradient(135deg, #faf8f3 0%, #fff9f0 100%);
+        }
+
+        .infra-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .infra-card {
+            background: var(--text-light);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-left: 5px solid var(--accent-mustard);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .infra-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(244, 208, 63, 0.15), transparent);
+            border-radius: 50%;
+        }
+
+        .infra-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-left-color: var(--accent-gold);
+        }
+
+        .infra-icon {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .infra-card h4 {
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            position: relative;
+            z-index: 1;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .infra-card ul {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .infra-card li {
+            padding: 0.6rem 0 0.6rem 1.8rem;
+            color: #555;
+            position: relative;
+            font-weight: 300;
+        }
+
+        .infra-card li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--accent-mustard);
+            font-weight: 800;
+        }
+
+        /* ============ EDUCATION SECTION ============ */
+        .education {
+            padding: 6rem 3rem;
+            background: var(--text-light);
+        }
+
+        .education h2 {
+            margin-bottom: 1rem;
+        }
+
+        .education-intro {
+            max-width: 700px;
+            margin-bottom: 4rem;
+            color: #666;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .schools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .school-card {
+            background: linear-gradient(135deg, #faf8f3 0%, #fff9f0 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-top: 4px solid var(--primary-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .school-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(244, 208, 63, 0.15), transparent);
+            border-radius: 50%;
+        }
+
+        .school-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-xl);
+            border-top-color: var(--accent-mustard);
+        }
+
+        .school-card h4 {
+            color: var(--primary-green);
+            margin-bottom: 1.3rem;
+            font-size: 1.3rem;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ AGRICULTURE SECTION ============ */
+        .agriculture {
+            padding: 6rem 3rem;
+            background: linear-gradient(135deg, #faf8f3 0%, #fff9f0 100%);
+        }
+
+        .crops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.8rem;
+            margin-top: 3rem;
+        }
+
+        .crop-card {
+            background: var(--text-light);
+            padding: 2.2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            border: 2px solid rgba(244, 208, 63, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .crop-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(244, 208, 63, 0.1), rgba(212, 165, 116, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .crop-card:hover {
+            transform: scale(1.08);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent-mustard);
+        }
+
+        .crop-card:hover::before {
+            opacity: 1;
+        }
+
+        .crop-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: sway 4s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        .crop-card h4 {
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            z-index: 1;
+        }
+
+        .crop-card p {
+            position: relative;
+            z-index: 1;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        .farming-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            background: var(--text-light);
+            padding: 1.8rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-item div:first-child {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-item strong {
+            color: var(--primary-green);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* ============ DIRECTORY SECTION ============ */
+        .directory {
+            padding: 6rem 3rem;
+            background: var(--text-light);
+        }
+
+        .directory-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.8rem;
+            border: 2px solid var(--accent-mustard);
+            background: var(--text-light);
+            color: var(--primary-green);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent-mustard);
+            color: var(--primary-green);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(244, 208, 63, 0.3);
+        }
+
+        .businesses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .business-card {
+            background: linear-gradient(135deg, rgba(250, 248, 243, 0.8), rgba(255, 249, 240, 0.8));
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-left: 4px solid var(--accent-gold);
+            backdrop-filter: blur(10px);
+        }
+
+        .business-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-left-color: var(--accent-mustard);
+        }
+
+        .business-card h4 {
+            color: var(--earth-brown);
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .business-info {
+            font-size: 0.95rem;
+            color: #666;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            font-weight: 300;
+        }
+
+        .business-info strong {
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        /* ============ CULTURE SECTION ============ */
+        .culture {
+            padding: 6rem 3rem;
+            background: linear-gradient(135deg, #faf8f3 0%, #fff9f0 100%);
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .culture-card {
+            background: var(--text-light);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid rgba(244, 208, 63, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .culture-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(244, 208, 63, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .culture-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent-mustard);
+        }
+
+        .culture-card:hover::before {
+            opacity: 1;
+        }
+
+        .culture-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .culture-card h4 {
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ============ INVESTMENT SECTION ============ */
+        .investment {
+            padding: 6rem 3rem;
+            background: linear-gradient(135deg, var(--primary-green) 0%, #0f3a23 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .investment::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(244, 208, 63, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .investment h2 {
+            color: var(--accent-mustard);
+            position: relative;
+            z-index: 2;
+        }
+
+        .investment-intro {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .investment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .opportunity-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-top: 4px solid var(--accent-mustard);
+            backdrop-filter: blur(10px);
+        }
+
+        .opportunity-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .opportunity-card h4 {
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .investment-form {
+            background: var(--text-light);
+            padding: 3.5rem;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 3rem auto 0;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 2;
+            border-top: 4px solid var(--accent-mustard);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            transition: all 0.4s ease;
+            font-weight: 300;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-mustard);
+            box-shadow: 0 0 0 4px rgba(244, 208, 63, 0.1);
+            background: rgba(244, 208, 63, 0.02);
+        }
+
+        /* ============ GALLERY SECTION ============ */
+        .gallery {
+            padding: 6rem 3rem;
+            background: var(--text-light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--primary-green), #0f3a23);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* ============ NEWS SECTION ============ */
+        .news {
+            padding: 6rem 3rem;
+            background: linear-gradient(135deg, #faf8f3 0%, #fff9f0 100%);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .news-card {
+            background: var(--text-light);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .news-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, var(--primary-green), var(--accent-mustard));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .news-content {
+            padding: 2.5rem;
+        }
+
+        .news-date {
+            color: var(--accent-mustard);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .news-card h4 {
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+        }
+
+        .news-card p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ============ CONTACT SECTION ============ */
+        .contact {
+            padding: 6rem 3rem;
+            background: var(--text-light);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.8rem;
+        }
+
+        .contact-icon {
+            font-size: 2.2rem;
+            color: var(--accent-mustard);
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .contact-form {
+            background: linear-gradient(135deg, #faf8f3 0%, #fff9f0 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: linear-gradient(135deg, var(--primary-green), #0f3a23);
+            color: var(--text-light);
+            padding: 4rem 3rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(244, 208, 63, 0.1), transparent);
+            border-radius: 50%;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+            max-width: 1600px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 3rem;
+        }
+
+        .footer-section h4 {
+            color: var(--accent-mustard);
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+            font-weight: 300;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-mustard);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(244, 208, 63, 0.15);
+            border-radius: 50%;
+            color: var(--accent-mustard);
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-weight: bold;
+            border: 1px solid rgba(244, 208, 63, 0.3);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-mustard);
+            color: var(--primary-green);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(244, 208, 63, 0.4);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(244, 208, 63, 0.2);
+            padding-top: 2rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 1024px) {
+            .header-content {
+                padding: 1rem 2rem;
+            }
+
+            nav {
+                gap: 2rem;
+            }
+
+            .about-grid, .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                min-height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+
+            .header-content {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding-top: 80px;
+                min-height: 80vh;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                padding: 0.9rem 2rem;
+                font-size: 0.9rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem !important;
+            }
+
+            .stats-grid, .schools-grid, .crops-grid, .culture-grid,
+            .investment-grid, .gallery-grid, .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .infra-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .investment-form {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.4rem; }
+
+            .header-content {
+                padding: 0.8rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            .logo-icon {
+                font-size: 1.8rem;
+            }
+
+            .hero {
+                padding-top: 70px;
+                min-height: 70vh;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            p {
+                font-size: 0.95rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- ============ HEADER ============ -->
+    <header id="header">
+        <div class="header-content">
+            <a href="#home" class="logo">
+                <span class="logo-icon">🌾</span>
+                <span class="lang-text" data-en="Ghang" data-ur="گھنگ">Ghang</span>
+            </a>
+            <nav>
+                <a href="#home" class="lang-text" data-en="Home" data-ur="ہوم">Home</a>
+                <a href="#about" class="lang-text" data-en="About" data-ur="تعارف">About</a>
+                <a href="#infrastructure" class="lang-text" data-en="Infrastructure" data-ur="بنیادی ڈھانچے">Infrastructure</a>
+                <a href="#education" class="lang-text" data-en="Education" data-ur="تعلیم">Education</a>
+                <a href="#agriculture" class="lang-text" data-en="Agriculture" data-ur="زراعت">Agriculture</a>
+                <a href="#directory" class="lang-text" data-en="Directory" data-ur="فہرست">Directory</a>
+                <a href="#culture" class="lang-text" data-en="Culture" data-ur="ثقافت">Culture</a>
+                <a href="#investment" class="lang-text" data-en="Investment" data-ur="سرمایہ کاری">Investment</a>
+                <a href="#contact" class="lang-text" data-en="Contact" data-ur="رابطہ">Contact</a>
+            </nav>
+            <div class="controls">
+                <button class="lang-toggle" onclick="toggleLanguage()" id="langBtn">اردو</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="lang-text" data-en="Welcome to Village Ghang" data-ur="گاؤں گھنگ میں خوش آمدید">Welcome to Village Ghang</h1>
+            <div class="hero-subtitle lang-text" data-en="Pride of Sheikhupura" data-ur="شیخوپورا کا فخر">Pride of Sheikhupura</div>
+            <p class="hero-description lang-text" data-en="Culture, Agriculture, Community & Progress" data-ur="ثقافت، زراعت، برادری اور ترقی">Culture, Agriculture, Community & Progress</p>
+            <div class="cultural-decorative">
+                <span>🌾</span>
+                <span>🏘️</span>
+                <span>🕌</span>
+            </div>
+            <div class="hero-buttons">
+                <button class="btn btn-primary lang-text" onclick="document.getElementById('about').scrollIntoView()" data-en="Explore Ghang" data-ur="گھنگ کو تلاش کریں">Explore Ghang</button>
+                <button class="btn btn-secondary lang-text" onclick="document.getElementById('contact').scrollIntoView()" data-en="Visit Us" data-ur="ہمارے ساتھ رہیں">Visit Us</button>
+                <button class="btn btn-secondary lang-text" onclick="document.getElementById('investment').scrollIntoView()" data-en="Invest in Ghang" data-ur="گھنگ میں سرمایہ کاری">Invest in Ghang</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats">
+        <div class="container">
+            <h2 class="lang-text" data-en="Why Ghang Matters" data-ur="گھنگ کیوں اہم ہے">Why Ghang Matters</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🏫</div>
+                    <div class="stat-number">6</div>
+                    <div class="stat-label lang-text" data-en="Schools" data-ur="اسکولیں">Schools</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🕌</div>
+                    <div class="stat-number">8</div>
+                    <div class="stat-label lang-text" data-en="Mosques" data-ur="مساجد">Mosques</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏥</div>
+                    <div class="stat-number">4</div>
+                    <div class="stat-label lang-text" data-en="Health Facilities" data-ur="صحت کی سہولیات">Health Facilities</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏪</div>
+                    <div class="stat-number">95+</div>
+                    <div class="stat-label lang-text" data-en="Local Businesses" data-ur="مقامی کاروبار">Local Businesses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌾</div>
+                    <div class="stat-number">87%</div>
+                    <div class="stat-label lang-text" data-en="Agriculture Based" data-ur="زراعت پر منحصر">Agriculture Based</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👨‍👩‍👧‍👦</div>
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label lang-text" data-en="Community Spirit" data-ur="برادری کی روح">Community Spirit</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="lang-text" data-en="About Ghang" data-ur="گھنگ کے بارے میں">About Ghang</h2>
+            <div class="about-grid">
+                <div class="about-image">🏘️</div>
+                <div class="about-text">
+                    <p class="lang-text" data-en="<strong>Ghang is a peaceful and culturally rich village</strong> located in the fertile lands of Sheikhupura District, Punjab. Known for its hardworking farmers, strong family systems, and vibrant Punjabi traditions, Ghang represents the true spirit of rural Punjab." data-ur="<strong>گھنگ شیخوپورہ ضلع کی زرخیز سرزمین میں واقع ایک پرسرار اور ثقافتی لحاظ سے بھرپور گاؤں ہے</strong>">
+                        <strong>Ghang is a peaceful and culturally rich village</strong> located in the fertile lands of Sheikhupura District, Punjab. Known for its hardworking farmers, strong family systems, and vibrant Punjabi traditions, Ghang represents the true spirit of rural Punjab.
+                    </p>
+                    <p class="lang-text" data-en="The founding families—primarily the <strong>Jatt clan</strong>—built a strong foundation of agriculture that continues to flourish today. There are other clans as well such as <strong>Rajput, Gill, Bhatti, Sojanpuri, Jandi Waly, Sialkoti</strong> etc." data-ur="بنیادی خاندانوں نے—خاص طور پر <strong>جٹ برادری</strong> نے—زراعت کی بنیاد رکھی جو آج بھی پروف پا رہی ہے۔ <strong>راجپوت، گِل، بھٹی، سوجنپوری، جندی والے، سیالکوٹی</strong> وغیرہ جیسی دوسری برادریاں بھی ہیں۔">
+                        The founding families—primarily the <strong>Jatt clan</strong>—built a strong foundation of agriculture that continues to flourish today. There are other clans as well such as <strong>Rajput, Gill, Bhatti, Sojanpuri, Jandi Waly, Sialkoti</strong> etc.
+                    </p>
+                    <div class="quote lang-text" data-en="&quot;A village is not merely a collection of homes, but a tapestry of relationships woven through generations.&quot;" data-ur="&quot;ایک گاؤں محض گھروں کا مجموعہ نہیں بلکہ نسلوں سے بُنے ہوئے رشتوں کا جال ہے۔&quot;">
+                        "A village is not merely a collection of homes, but a tapestry of relationships woven through generations."
+                    </div>
+                    <p class="lang-text" data-en="<strong>Located just 45 km from Lahore</strong> and 80 km from Faisalabad, Ghang sits at a strategic crossroads. The canal irrigation system provides abundant water for diverse crops and sustainable livelihoods." data-ur="<strong>لاہور سے محض 45 کلومیٹر دور</strong> اور فیصل آباد سے 80 کلومیٹر، گھنگ ایک اہم سنگراہ پر واقع ہے۔">
+                        <strong>Located just 45 km from Lahore</strong> and 80 km from Faisalabad, Ghang sits at a strategic crossroads. The canal irrigation system provides abundant water for diverse crops and sustainable livelihoods.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ INFRASTRUCTURE ============ -->
+    <section class="infrastructure" id="infrastructure">
+        <div class="container">
+            <h2 class="lang-text" data-en="Infrastructure & Development" data-ur="بنیادی ڈھانچے اور ترقی">Infrastructure & Development</h2>
+            <div class="infra-grid">
+                <div class="infra-card">
+                    <div class="infra-icon" style="text-align: center;">🛣️</div>
+                    <h4 class="lang-text" data-en="Roads & Streets" data-ur="سڑکیں اور گلیاں">Roads & Streets</h4>
+                    <ul>
+                        <li class="lang-text" data-en="Fully paved main roads" data-ur="مکمل طور پر پختہ سڑکیں">Fully paved main roads</li>
+                        <li class="lang-text" data-en="Street lighting installed" data-ur="سڑک کی روشنی">Street lighting installed</li>
+                        <li class="lang-text" data-en="Modern drainage system" data-ur="جدید نکاسی کا نظام">Modern drainage system</li>
+                    </ul>
+                </div>
+                <div class="infra-card">
+                    <div class="infra-icon" style="text-align: center;">🌳</div>
+                    <h4 class="lang-text" data-en="Green Spaces" data-ur="سبز علاقے">Green Spaces</h4>
+                    <ul>
+                        <li class="lang-text" data-en="Family recreation areas" data-ur="خاندانی تفریح کی جگہیں">Family recreation areas</li>
+                        <li class="lang-text" data-en="Tree plantation drives" data-ur="درخت لگانے کی کوشش">Tree plantation drives</li>
+                        <li class="lang-text" data-en="Clean water access" data-ur="صاف پانی تک رسائی">Clean water access</li>
+                    </ul>
+                </div>
+                <div class="infra-card">
+                    <div class="infra-icon" style="text-align: center;">🕌</div>
+                    <h4 class="lang-text" data-en="Religious Sites" data-ur="مذہبی مقامات">Religious Sites</h4>
+                    <ul>
+                        <li class="lang-text" data-en="Central Jamia Masjid" data-ur="مرکزی جامع مسجد">Central Jamia Masjid</li>
+                        <li class="lang-text" data-en="8 neighborhood mosques" data-ur="8 محلہ مسجدیں">8 neighborhood mosques</li>
+                        <li class="lang-text" data-en="Community prayer halls" data-ur="برادری کی نمازوں کی جگہ">Community prayer halls</li>
+                    </ul>
+                </div>
+                <div class="infra-card">
+                    <div class="infra-icon" style="text-align: center;">⚡</div>
+                    <h4 class="lang-text" data-en="Utilities" data-ur="سہولیات">Utilities</h4>
+                    <ul>
+                        <li class="lang-text" data-en="24/7 electricity access" data-ur="24/7 بجلی کی رسائی">24/7 electricity access</li>
+                        <li class="lang-text" data-en="Clean water supply" data-ur="صاف پانی کی سپلائی">Clean water supply</li>
+                        <li class="lang-text" data-en="Mobile & internet network" data-ur="موبائل اور انٹرنیٹ نیٹ ورک">Mobile & internet network</li>
+                    </ul>
+                </div>
+                <div class="infra-card">
+                    <div class="infra-icon" style="text-align: center;">🏥</div>
+                    <h4 class="lang-text" data-en="Healthcare" data-ur="صحت کی دیکھ بھال">Healthcare</h4>
+                    <ul>
+                        <li class="lang-text" data-en="Basic Health Unit (BHU)" data-ur="بنیادی صحت یونٹ">Basic Health Unit (BHU)</li>
+                        <li class="lang-text" data-en="Ambulance services" data-ur="ایمبولنس کی سہولت">Ambulance services</li>
+                        <li class="lang-text" data-en="24-hour emergency care" data-ur="24 گھنٹے ایمرجنسی کیئر">24-hour emergency care</li>
+                    </ul>
+                </div>
+                <div class="infra-card">
+                    <div class="infra-icon" style="text-align: center;">🏘️</div>
+                    <h4 class="lang-text" data-en="Community Centers" data-ur="برادری کے مراکز">Community Centers</h4>
+                    <ul>
+                        <li class="lang-text" data-en="Community hall" data-ur="برادری ہال">Community hall</li>
+                        <li class="lang-text" data-en="Sports ground" data-ur="کھیل کی میدان">Sports ground</li>
+                        <li class="lang-text" data-en="Youth center" data-ur="نوجوانوں کا مرکز">Youth center</li>
+                    </ul>
+                </div>
+                <div class="infra-card">
+                    <div class="infra-icon" style="text-align: center;">⛪</div>
+                    <h4 class="lang-text" data-en="Christian Community" data-ur="عیسائی برادری">Christian Community</h4>
+                    <ul>
+                        <li class="lang-text" data-en="Christian Chapel" data-ur="عیسائی چیپل">Christian Chapel</li>
+                        <li class="lang-text" data-en="Community gatherings" data-ur="برادری کی جمع آوری">Community gatherings</li>
+                        <li class="lang-text" data-en="Social welfare programs" data-ur="سماجی فلاح کے پروگرام">Social welfare programs</li>
+                    </ul>
+                </div>
+                <div class="infra-card">
+                    <div class="infra-icon" style="text-align: center;">🍽️</div>
+                    <h4 class="lang-text" data-en="Behria Dastarkhwan" data-ur="بھریا دستر خوان">Behria Dastarkhwan</h4>
+                    <ul>
+                        <li class="lang-text" data-en="Community kitchen" data-ur="برادری کی روٹی">Community kitchen</li>
+                        <li class="lang-text" data-en="Langar for all" data-ur="سب کے لیے لنگر">Langar for all</li>
+                        <li class="lang-text" data-en="Social service" data-ur="سماجی خدمت">Social service</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="education" id="education">
+        <div class="container">
+            <h2 class="lang-text" data-en="Education System" data-ur="تعلیمی نظام">Education System</h2>
+            <p class="education-intro lang-text" data-en="Ghang is committed to education for all. We have modern educational institutions providing quality learning from primary to secondary levels, with special emphasis on girl's education." data-ur="گھنگ تمام کے لیے تعلیم کے لیے پرعزم ہے۔">
+                Ghang is committed to education for all. We have modern educational institutions providing quality learning from primary to secondary levels, with special emphasis on girl's education.
+            </p>
+            <div class="schools-grid">
+                <div class="school-card">
+                    <h4 class="lang-text" data-en="Government Primary School" data-ur="سرکاری ابتدائی اسکول">Government Primary School</h4>
+                    <div style="text-align: center; margin: 1.5rem 0;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🏫</div>
+                        <p class="lang-text" data-en="Primary Education" data-ur="ابتدائی تعلیم">Primary Education</p>
+                    </div>
+                </div>
+                <div class="school-card">
+                    <h4 class="lang-text" data-en="Government High School" data-ur="سرکاری ہائی اسکول">Government High School</h4>
+                    <div style="text-align: center; margin: 1.5rem 0;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">📚</div>
+                        <p class="lang-text" data-en="Secondary Education" data-ur="ثانوی تعلیم">Secondary Education</p>
+                    </div>
+                </div>
+                <div class="school-card">
+                    <h4 class="lang-text" style="text-align: center;" data-en="Girls' School" data-ur="لڑکیوں کا اسکول">Girls' School</h4>
+                    <div style="text-align: center; margin: 1.5rem 0;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">👧</div>
+                        <p class="lang-text" data-en="Safe Learning Environment" data-ur="محفوظ ماحول">Safe Learning Environment</p>
+                    </div>
+                </div>
+                <div class="school-card">
+                    <h4 class="lang-text" style="text-align: center;" data-en="Madrassah" data-ur="مدرسہ">Madrassah</h4>
+                    <div style="text-align: center; margin: 1.5rem 0;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🕌</div>
+                        <p class="lang-text" data-en="Islamic Education" data-ur="اسلامی تعلیم">Islamic Education</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ AGRICULTURE ============ -->
+    <section class="agriculture" id="agriculture">
+        <div class="container">
+            <h2 class="lang-text" data-en="Agriculture & Economy" data-ur="زراعت اور معیشت">Agriculture & Economy</h2>
+            <p style="max-width: 700px; margin-bottom: 3rem;" class="lang-text" data-en="Agriculture is the lifeline of Ghang. Our fertile soil and canal irrigation system support diverse crops and livestock, providing livelihoods for 87% of our population." data-ur="زراعت گھنگ کی شریان ہے۔">
+                Agriculture is the lifeline of Ghang. Our fertile soil and canal irrigation system support diverse crops and livestock, providing livelihoods for 87% of our population.
+            </p>
+
+            <h3 style="text-align: center; margin-bottom: 2.5rem; margin-top: 3rem;" class="lang-text" data-en="Major Crops" data-ur="بڑی فصلیں">Major Crops</h3>
+            <div class="crops-grid">
+                <div class="crop-card">
+                    <div class="crop-icon">🌾</div>
+                    <h4 class="lang-text" data-en="Wheat" data-ur="گندم">Wheat</h4>
+                    <p class="lang-text" data-en="Primary winter crop" data-ur="اہم سردیوں کی فصل">Primary winter crop</p>
+                </div>
+                <div class="crop-card">
+                    <div class="crop-icon">🍚</div>
+                    <h4 class="lang-text" data-en="Rice" data-ur="چاول">Rice</h4>
+                    <p class="lang-text" data-en="Summer season staple" data-ur="موسم گرما کی بنیادی فصل">Summer season staple</p>
+                </div>
+                <div class="crop-card">
+                    <div class="crop-icon">🥬</div>
+                    <h4 class="lang-text" data-en="Vegetables" data-ur="سبزیاں">Vegetables</h4>
+                    <p class="lang-text" data-en="Year-round cultivation" data-ur="سال بھر کی کاشت">Year-round cultivation</p>
+                </div>
+                <div class="crop-card">
+                    <div class="crop-icon">🌽</div>
+                    <h4 class="lang-text" data-en="Maize" data-ur="مکئی">Maize</h4>
+                    <p class="lang-text" data-en="Secondary crop variety" data-ur="ثانوی فصل">Secondary crop variety</p>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; margin-bottom: 2.5rem; margin-top: 3rem;" class="lang-text" data-en="Livestock & Farming" data-ur="مویشی اور زراعت">Livestock & Farming</h3>
+            <div class="crops-grid">
+                <div class="crop-card">
+                    <div class="crop-icon">🐄</div>
+                    <h4 class="lang-text" data-en="Cattle" data-ur="گائیں">Cattle</h4>
+                    <p class="lang-text" data-en="Dairy farming main focus" data-ur="دودھ دہی اہم ہے">Dairy farming main focus</p>
+                </div>
+                <div class="crop-card">
+                    <div class="crop-icon">🐃</div>
+                    <h4 class="lang-text" data-en="Buffaloes" data-ur="بھینسیں">Buffaloes</h4>
+                    <p class="lang-text" data-en="High-value dairy source" data-ur="اہم دودھ کا ذریعہ">High-value dairy source</p>
+                </div>
+                <div class="crop-card">
+                    <div class="crop-icon">🐐</div>
+                    <h4 class="lang-text" data-en="Goats" data-ur="بکریاں">Goats</h4>
+                    <p class="lang-text" data-en="Meat & wool production" data-ur="گوشت اور اون">Meat & wool production</p>
+                </div>
+                <div class="crop-card">
+                    <div class="crop-icon">🐔</div>
+                    <h4 class="lang-text" data-en="Poultry" data-ur="مرغیاں">Poultry</h4>
+                    <p class="lang-text" data-en="Eggs & meat supply" data-ur="انڈے اور گوشت">Eggs & meat supply</p>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; margin-bottom: 2.5rem; margin-top: 3rem;" class="lang-text" data-en="Modern Farming Methods" data-ur="جدید کاشت کے طریقے">Modern Farming Methods</h3>
+            <div class="farming-features">
+                <div class="feature-item">
+                    <div>💧</div>
+                    <strong class="lang-text" data-en="Tube Wells" data-ur="ٹیوب ویل">Tube Wells</strong>
+                    <p class="lang-text" data-en="Reliable groundwater access" data-ur="زمینی پانی کی رسائی">Reliable groundwater access</p>
+                </div>
+                <div class="feature-item">
+                    <div>🚜</div>
+                    <strong class="lang-text" data-en="Modern Equipment" data-ur="جدید سازوسامان">Modern Equipment</strong>
+                    <p class="lang-text" data-en="Tractors & machinery" data-ur="ٹریکٹر اور مشینری">Tractors & machinery</p>
+                </div>
+                <div class="feature-item">
+                    <div>🏭</div>
+                    <strong class="lang-text" data-en="Processing Mills" data-ur="پروسیسنگ مل">Processing Mills</strong>
+                    <p class="lang-text" data-en="Rice & wheat processing" data-ur="چاول اور گندم کی پروسیسنگ">Rice & wheat processing</p>
+                </div>
+                <div class="feature-item">
+                    <div>🌾</div>
+                    <strong class="lang-text" data-en="Quality Inputs" data-ur="معیاری سپلائی">Quality Inputs</strong>
+                    <p class="lang-text" data-en="Seeds & fertilizers" data-ur="بیج اور کھاد">Seeds & fertilizers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ DIRECTORY ============ -->
+    <section class="directory" id="directory">
+        <div class="container">
+            <h2 class="lang-text" data-en="Local Business Directory" data-ur="مقامی کاروباری فہرست">Local Business Directory</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 3rem;" class="lang-text" data-en="Supporting 95+ local businesses that serve our community with quality products and services." data-ur="95+ مقامی کاروباری جو برادری کی خدمت کرتے ہیں۔">
+                Supporting 95+ local businesses that serve our community with quality products and services.
+            </p>
+
+            <div class="directory-filters">
+                <button class="filter-btn active" onclick="filterDirectory(event, 'all')" data-category="all">
+                    <span class="lang-text" data-en="All" data-ur="تمام">All</span>
+                </button>
+                <button class="filter-btn" onclick="filterDirectory(event, 'grocery')" data-category="grocery">
+                    <span class="lang-text" data-en="Grocery" data-ur="سوپاری">Grocery</span>
+                </button>
+                <button class="filter-btn" onclick="filterDirectory(event, 'mechanics')" data-category="mechanics">
+                    <span class="lang-text" data-en="Mechanics" data-ur="مکینک">Mechanics</span>
+                </button>
+                <button class="filter-btn" onclick="filterDirectory(event, 'tailors')" data-category="tailors">
+                    <span class="lang-text" data-en="Tailors" data-ur="درزی">Tailors</span>
+                </button>
+                <button class="filter-btn" onclick="filterDirectory(event, 'medical')" data-category="medical">
+                    <span class="lang-text" data-en="Medical" data-ur="طبی">Medical</span>
+                </button>
+                <button class="filter-btn" onclick="filterDirectory(event, 'transport')" data-category="transport">
+                    <span class="lang-text" data-en="Transport" data-ur="ٹرانسپورٹ">Transport</span>
+                </button>
+            </div>
+
+            <div class="businesses-grid" id="businessesGrid">
+                <div class="business-card" data-category="grocery">
+                    <h4>🛒 <span class="lang-text" data-en="Ahmed General Store" data-ur="احمد جنرل سٹور">Ahmed General Store</span></h4>
+                    <div class="business-info">
+                        <div><strong class="lang-text" data-en="Owner:" data-ur="مالک:">Owner:</strong> Muhammad Ahmed Khan</div>
+                        <div><strong class="lang-text" data-en="Phone:" data-ur="فون:">Phone:</strong> +92 321 5234567</div>
+                        <div><strong class="lang-text" data-en="Location:" data-ur="مقام:">Location:</strong> <span class="lang-text" data-en="Main Bazaar" data-ur="مرکزی بازار">Main Bazaar</span></div>
+                    </div>
+                </div>
+
+                <div class="business-card" data-category="grocery">
+                    <h4>🛒 <span class="lang-text" data-en="Malik Provision Store" data-ur="ملک سوپاری سٹور">Malik Provision Store</span></h4>
+                    <div class="business-info">
+                        <div><strong class="lang-text" data-en="Owner:" data-ur="مالک:">Owner:</strong> Ali Malik</div>
+                        <div><strong class="lang-text" data-en="Phone:" data-ur="فون:">Phone:</strong> +92 333 4456789</div>
+                        <div><strong class="lang-text" data-en="Location:" data-ur="مقام:">Location:</strong> <span class="lang-text" data-en="Chaudhry Chowk" data-ur="چودھری چوک">Chaudhry Chowk</span></div>
+                    </div>
+                </div>
+
+                <div class="business-card" data-category="mechanics">
+                    <h4>🔧 <span class="lang-text" data-en="Hassan Auto Workshop" data-ur="حسن آٹو ورکشاپ">Hassan Auto Workshop</span></h4>
+                    <div class="business-info">
+                        <div><strong class="lang-text" data-en="Owner:" data-ur="مالک:">Owner:</strong> Hassan Maqbool</div>
+                        <div><strong class="lang-text" data-en="Phone:" data-ur="فون:">Phone:</strong> +92 345 6789012</div>
+                        <div><strong class="lang-text" data-en="Location:" data-ur="مقام:">Location:</strong> <span class="lang-text" data-en="Motor Market" data-ur="موٹر مارکیٹ">Motor Market</span></div>
+                    </div>
+                </div>
+
+                <div class="business-card" data-category="mechanics">
+                    <h4>🔧 <span class="lang-text" data-en="Farooq Car Repair" data-ur="فاروق کار ریپیئر">Farooq Car Repair</span></h4>
+                    <div class="business-info">
+                        <div><strong class="lang-text" data-en="Owner:" data-ur="مالک:">Owner:</strong> Farooq Akhtar</div>
+                        <div><strong class="lang-text" data-en="Phone:" data-ur="فون:">Phone:</strong> +92 321 7654321</div>
+                        <div><strong class="lang-text" data-en="Location:" data-ur="مقام:">Location:</strong> <span class="lang-text" data-en="Jhang Road" data-ur="جھنگ روڈ">Jhang Road</span></div>
+                    </div>
+                </div>
+
+                <div class="business-card" data-category="tailors">
+                    <h4>👔 <span class="lang-text" data-en="Malik Tailoring" data-ur="ملک درزی">Malik Tailoring</span></h4>
+                    <div class="business-info">
+                        <div><strong class="lang-text" data-en="Owner:" data-ur="مالک:">Owner:</strong> Muhammad Malik</div>
+                        <div><strong class="lang-text" data-en="Phone:" data-ur="فون:">Phone:</strong> +92 333 8901234</div>
+                        <div><strong class="lang-text" data-en="Location:" data-ur="مقام:">Location:</strong> <span class="lang-text" data-en="Main Street" data-ur="مرکزی سڑک">Main Street</span></div>
+                    </div>
+                </div>
+
+                <div class="business-card" data-category="medical">
+                    <h4>💊 <span class="lang-text" data-en="Ghang Medical Store" data-ur="گھنگ میڈیکل سٹور">Ghang Medical Store</span></h4>
+                    <div class="business-info">
+                        <div><strong class="lang-text" data-en="Owner:" data-ur="مالک:">Owner:</strong> Dr. Azhar Mahmud</div>
+                        <div><strong class="lang-text" data-en="Phone:" data-ur="فون:">Phone:</strong> +92 300 5432109</div>
+                        <div><strong class="lang-text" data-en="Location:" data-ur="مقام:">Location:</strong> <span class="lang-text" data-en="Health Complex" data-ur="صحت کی سہولت">Health Complex</span></div>
+                    </div>
+                </div>
+
+                <div class="business-card" data-category="medical">
+                    <h4>🏥 <span class="lang-text" data-en="Private Clinic" data-ur="نجی کلینک">Private Clinic</span></h4>
+                    <div class="business-info">
+                        <div><strong class="lang-text" data-en="Doctor:" data-ur="ڈاکٹر:">Doctor:</strong> Dr. Fatima Khan</div>
+                        <div><strong class="lang-text" data-en="Phone:" data-ur="فون:">Phone:</strong> +92 321 9876543</div>
+                        <div><strong class="lang-text" data-en="Location:" data-ur="مقام:">Location:</strong> <span class="lang-text" data-en="Clinic Building" data-ur="کلینک کی عمارت">Clinic Building</span></div>
+                    </div>
+                </div>
+
+                <div class="business-card" data-category="transport">
+                    <h4>🚚 <span class="lang-text" data-en="Ghang Transport Co." data-ur="گھنگ ٹرانسپورٹ">Ghang Transport Co.</span></h4>
+                    <div class="business-info">
+                        <div><strong class="lang-text" data-en="Owner:" data-ur="مالک:">Owner:</strong> Rashid Ahmad</div>
+                        <div><strong class="lang-text" data-en="Phone:" data-ur="فون:">Phone:</strong> +92 345 2345678</div>
+                        <div><strong class="lang-text" data-en="Location:" data-ur="مقام:">Location:</strong> <span class="lang-text" data-en="Motor Stand" data-ur="موٹر سٹینڈ">Motor Stand</span></div>
+                    </div>
+                </div>
+
+                <div class="business-card" data-category="grocery">
+                    <h4>🥛 <span class="lang-text" data-en="Malik Milk Center" data-ur="ملک دودھ مرکز">Malik Milk Center</span></h4>
+                    <div class="business-info">
+                        <div><strong class="lang-text" data-en="Owner:" data-ur="مالک:">Owner:</strong> Muhammad Malik</div>
+                        <div><strong class="lang-text" data-en="Phone:" data-ur="فون:">Phone:</strong> +92 333 3456789</div>
+                        <div><strong class="lang-text" data-en="Location:" data-ur="مقام:">Location:</strong> <span class="lang-text" data-en="Cooperative Society" data-ur="تعاون برادری">Cooperative Society</span></div>
+                    </div>
+                </div>
+
+                <div class="business-card" data-category="mechanics">
+                    <h4>📱 <span class="lang-text" data-en="Mobile Repair Shop" data-ur="موبائل مرمت">Mobile Repair Shop</span></h4>
+                    <div class="business-info">
+                        <div><strong class="lang-text" data-en="Owner:" data-ur="مالک:">Owner:</strong> Tanvir Ahmed</div>
+                        <div><strong class="lang-text" data-en="Phone:" data-ur="فون:">Phone:</strong> +92 321 1111111</div>
+                        <div><strong class="lang-text" data-en="Location:" data-ur="مقام:">Location:</strong> <span class="lang-text" data-en="Shopping Center" data-ur="شاپنگ سینٹر">Shopping Center</span></div>
+                    </div>
+                </div>
+
+                <div class="business-card" data-category="tailors">
+                    <h4>👔 <span class="lang-text" data-en="Fatima Fashion Studio" data-ur="فاطمہ فیشن سٹوڈیو">Fatima Fashion Studio</span></h4>
+                    <div class="business-info">
+                        <div><strong class="lang-text" data-en="Owner:" data-ur="مالک:">Owner:</strong> Fatima Bibi</div>
+                        <div><strong class="lang-text" data-en="Phone:" data-ur="فون:">Phone:</strong> +92 333 2222222</div>
+                        <div><strong class="lang-text" data-en="Location:" data-ur="مقام:">Location:</strong> <span class="lang-text" data-en="Women's Market" data-ur="خواتین کا بازار">Women's Market</span></div>
+                    </div>
+                </div>
+
+                <div class="business-card" data-category="transport">
+                    <h4>🚚 <span class="lang-text" data-en="Cargo Services" data-ur="کارگو سروسز">Cargo Services</span></h4>
+                    <div class="business-info">
+                        <div><strong class="lang-text" data-en="Owner:" data-ur="مالک:">Owner:</strong> Imran Khan</div>
+                        <div><strong class="lang-text" data-en="Phone:" data-ur="فون:">Phone:</strong> +92 345 3333333</div>
+                        <div><strong class="lang-text" data-en="Location:" data-ur="مقام:">Location:</strong> <span class="lang-text" data-en="Logistics Area" data-ur="لاجسٹکس علاقہ">Logistics Area</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CULTURE ============ -->
+    <section class="culture" id="culture">
+        <div class="container">
+            <h2 class="lang-text" data-en="Culture & Traditions" data-ur="ثقافت اور روایات">Culture & Traditions</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 3rem;" class="lang-text" data-en="Ghang celebrates the rich tapestry of Punjabi culture through festivals, traditions, food, and community gatherings." data-ur="گھنگ پنجابی ثقافت کو جشن میں منایا جاتا ہے۔">
+                Ghang celebrates the rich tapestry of Punjabi culture through festivals, traditions, food, and community gatherings.
+            </p>
+
+            <div class="culture-grid">
+                <div class="culture-card">
+                    <div class="culture-icon">🕌</div>
+                    <h4 class="lang-text" data-en="Religious Celebrations" data-ur="مذہبی جشن">Religious Celebrations</h4>
+                    <p class="lang-text" data-en="Eid-ul-Fitr and Eid-ul-Adha bring the entire community together. Milad gatherings celebrate the birth of Prophet Muhammad." data-ur="عید الفطر اور عید الاضحیٰ برادری کو اکٹھا کرتے ہیں۔">Eid-ul-Fitr and Eid-ul-Adha bring the entire community together. Milad gatherings celebrate the birth of Prophet Muhammad.</p>
+                </div>
+
+                <div class="culture-card">
+                    <div class="culture-icon">🕺</div>
+                    <h4 class="lang-text" data-en="Dhamal at Mela" data-ur="میلے میں ڈھمال">Dhamal at Mela</h4>
+                    <p class="lang-text" data-en="Traditional Punjabi Dhamal is performed at mela of Baba Khaki Shah, Baba Koni Shah & Baba Tally Shah." data-ur="روایتی پنجابی ڈھمال بابا خاکی شاہ، بابا کونی شاہ اور بابا ٹیلی شاہ کے میلے میں کی جاتی ہے۔">Traditional Punjabi Dhamal is performed at mela of Baba Khaki Shah, Baba Koni Shah & Baba Tally Shah.</p>
+                </div>
+
+                <div class="culture-card">
+                    <div class="culture-icon">🍲</div>
+                    <h4 class="lang-text" data-en="Traditional Cuisine" data-ur="روایتی کھانا">Traditional Cuisine</h4>
+                    <p class="lang-text" data-en="Makki di Roti with Saag, hearty Lassi, and Desi Ghee dishes define our kitchen." data-ur="مکی دی روٹی، ساگ، لسی ہماری روایتی کھانے۔">Makki di Roti with Saag, hearty Lassi, and Desi Ghee dishes define our kitchen.</p>
+                </div>
+
+                <div class="culture-card">
+                    <div class="culture-icon">🏏</div>
+                    <h4 class="lang-text" data-en="Sports & Recreation" data-ur="کھیلوں کھیل">Sports & Recreation</h4>
+                    <p class="lang-text" data-en="Cricket tournaments, Kabaddi matches, and Volleyball competitions foster community spirit." data-ur="کریکٹ، کبڈی، وغیرہ کھیلے جاتے ہیں۔">Cricket tournaments, Kabaddi matches, and Volleyball competitions foster community spirit.</p>
+                </div>
+
+                <div class="culture-card">
+                    <div class="culture-icon">⛪</div>
+                    <h4 class="lang-text" data-en="Christian Celebrations" data-ur="عیسائی جشن">Christian Celebrations</h4>
+                    <p class="lang-text" data-en="Christmas and Easter bring the Christian community together with special prayers, feasts, and community service." data-ur="کرسمس اور ایسٹر عیسائی برادری کو خصوصی دعاؤں، دعوتوں اور برادری کی خدمت کے ساتھ اکٹھا کرتے ہیں۔">Christmas and Easter bring the Christian community together with special prayers, feasts, and community service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ INVESTMENT ============ -->
+    <section class="investment" id="investment">
+        <div class="container">
+            <h2 class="lang-text" data-en="Investment Opportunities" data-ur="سرمایہ کاری کے مواقع">Investment Opportunities</h2>
+            <div class="investment-intro">
+                <p class="lang-text" data-en="Ghang presents a unique blend of agricultural richness, strategic location, and growing infrastructure. Discover lucrative opportunities to grow your business and our community together." data-ur="گھنگ میں سرمایہ کاری کے بہترین مواقع موجود ہیں۔">
+                    Ghang presents a unique blend of agricultural richness, strategic location, and growing infrastructure. Discover lucrative opportunities to grow your business and our community together.
+                </p>
+            </div>
+
+            <div class="investment-grid">
+                <div class="opportunity-card">
+                    <h4>🐄 <span class="lang-text" data-en="Dairy Farming" data-ur="دودھ کی کھیتی">Dairy Farming</span></h4>
+                    <p class="lang-text" data-en="Establish modern dairy operations with access to quality cattle and established milk collection centers." data-ur="جدید دودھ دہی کی سہولت قائم کریں۔">Establish modern dairy operations with access to quality cattle and established milk collection centers.</p>
+                </div>
+
+                <div class="opportunity-card">
+                    <h4>🏭 <span class="lang-text" data-en="Rice Milling" data-ur="چاول کی کوٹھی">Rice Milling</span></h4>
+                    <p class="lang-text" data-en="Expand rice processing capacity with modern machinery and consistent local supply." data-ur="چاول کی پروسیسنگ کو بڑھائیں۔">Expand rice processing capacity with modern machinery and consistent local supply.</p>
+                </div>
+
+                <div class="opportunity-card">
+                    <h4>🐔 <span class="lang-text" data-en="Poultry Farming" data-ur="مرغی کی کھیتی">Poultry Farming</span></h4>
+                    <p class="lang-text" data-en="Start commercial poultry operations with proven local demand and supply chain." data-ur="مرغیوں کی کمرشل کھیتی کریں۔">Start commercial poultry operations with proven local demand and supply chain.</p>
+                </div>
+
+                <div class="opportunity-card">
+                    <h4>🏗️ <span class="lang-text" data-en="Small Manufacturing" data-ur="چھوٹی فیکٹری">Small Manufacturing</span></h4>
+                    <p class="lang-text" data-en="Set up processing units for agricultural products—flour mills, vegetable processing, sugar products." data-ur="کسی پروسیسنگ یونٹ کو شروع کریں۔">Set up processing units for agricultural products—flour mills, vegetable processing, sugar products.</p>
+                </div>
+
+                <div class="opportunity-card">
+                    <h4>🏘️ <span class="lang-text" data-en="Real Estate" data-ur="رئیل اسٹیٹ">Real Estate</span></h4>
+                    <p class="lang-text" data-en="Develop commercial and residential plots with growing population demand from nearby cities." data-ur="رہائشی اور تجارتی پلاٹ بنائیں۔">Develop commercial and residential plots with growing population demand from nearby cities.</p>
+                </div>
+
+                <div class="opportunity-card">
+                    <h4>🌾 <span class="lang-text" data-en="Organic Farming" data-ur="نامیاتی کھیتی">Organic Farming</span></h4>
+                    <p class="lang-text" data-en="Premium market potential for organic vegetables and crops with sustainable agriculture." data-ur="نامیاتی سبزیوں کی کاشت کریں۔">Premium market potential for organic vegetables and crops with sustainable agriculture.</p>
+                </div>
+
+                <div class="opportunity-card">
+                    <h4>🥬 <span class="lang-text" data-en="Vegetable Exports" data-ur="سبزیوں کی برآمدگی">Vegetable Exports</span></h4>
+                    <p class="lang-text" data-en="Export fresh vegetables to regional and international markets with modern packaging." data-ur="تازہ سبزیوں کو علاقائی اور بین الاقوامی بازاروں میں برآمد کریں۔">Export fresh vegetables to regional and international markets with modern packaging.</p>
+                </div>
+
+                <div class="opportunity-card">
+                    <h4>🏭 <span class="lang-text" data-en="Food Processing Unit" data-ur="کھانے کی پروسیسنگ">Food Processing Unit</span></h4>
+                    <p class="lang-text" data-en="Establish pickling, jam, and sauce production with local agricultural produce." data-ur="اچار، جیم اور ساس کی پروڈکشن قائم کریں۔">Establish pickling, jam, and sauce production with local agricultural produce.</p>
+                </div>
+
+                <div class="opportunity-card">
+                    <h4>🐟 <span class="lang-text" data-en="Fish Farming" data-ur="مچھلی کی کھیتی">Fish Farming</span></h4>
+                    <p class="lang-text" data-en="Aquaculture projects utilizing canal water for sustainable fish production." data-ur="نہری پانی استعمال کر کے مچھلی کی پائیدار پروڈکشن۔">Aquaculture projects utilizing canal water for sustainable fish production.</p>
+                </div>
+
+                <div class="opportunity-card">
+                    <h4>🌾 <span class="lang-text" data-en="Seed Production" data-ur="بیجوں کی پروڈکشن">Seed Production</span></h4>
+                    <p class="lang-text" data-en="Develop high-quality seed production facilities for regional farmers and markets." data-ur="اعلیٰ معیار کے بیجوں کی پروڈکشن کی سہولت بنائیں۔">Develop high-quality seed production facilities for regional farmers and markets.</p>
+                </div>
+            </div>
+
+            <div class="investment-form">
+                <h3 class="lang-text" data-en="Investor Inquiry Form" data-ur="سرمایہ کار کی درخواست">Investor Inquiry Form</h3>
+                <form onsubmit="handleInvestorForm(event)">
+                    <div class="form-group">
+                        <label class="lang-text" data-en="Full Name" data-ur="پوری نام">Full Name</label>
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="lang-text" data-en="Email Address" data-ur="ای میل">Email Address</label>
+                        <input type="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="lang-text" data-en="Phone Number" data-ur="فون نمبر">Phone Number</label>
+                        <input type="tel" placeholder="+92 3XX XXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="lang-text" data-en="Business Interest" data-ur="کاروبار میں دلچسپی">Business Interest</label>
+                        <input type="text" placeholder="e.g., Dairy Farming" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="lang-text" data-en="Investment Amount (PKR)" data-ur="سرمایہ کاری کی رقم">Investment Amount (PKR)</label>
+                        <input type="text" placeholder="e.g., 1,000,000" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="lang-text" data-en="Message" data-ur="پیغام">Message</label>
+                        <textarea placeholder="Tell us about your plans..." rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary lang-text" data-en="Submit Inquiry" data-ur="سفارش جمع کریں">Submit Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="lang-text" data-en="Gallery" data-ur="تصویری مجموعہ">Gallery</h2>
+            <p style="text-align: center; margin-bottom: 3rem;" class="lang-text" data-en="A visual journey through the beauty, culture, and development of Ghang" data-ur="گھنگ کی خوبصورتی، ثقافت اور ترقی">A visual journey through the beauty, culture, and development of Ghang</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">🌾</div>
+                <div class="gallery-item">💧</div>
+                <div class="gallery-item">🛣️</div>
+                <div class="gallery-item">🕌</div>
+                <div class="gallery-item">🏫</div>
+                <div class="gallery-item">👰</div>
+                <div class="gallery-item">👦</div>
+                <div class="gallery-item">🏏</div>
+                <div class="gallery-item">🏪</div>
+                <div class="gallery-item">🐄</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ NEWS ============ -->
+    <section class="news" id="news">
+        <div class="container">
+            <h2 class="lang-text" data-en="News & Announcements" data-ur="خبریں اور اعلانات">News & Announcements</h2>
+
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image">📢</div>
+                    <div class="news-content">
+                        <div class="news-date">15 Mar 2026</div>
+                        <h4 class="lang-text" data-en="New Road Project Completed" data-ur="نئی سڑک مکمل">New Road Project Completed</h4>
+                        <p class="lang-text" data-en="Main road paving project completed successfully. Better connectivity to neighboring towns." data-ur="سڑک کی تعمیر مکمل ہو گئی۔">Main road paving project completed successfully. Better connectivity to neighboring towns.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image">🏫</div>
+                    <div class="news-content">
+                        <div class="news-date">10 Mar 2026</div>
+                        <h4 class="lang-text" data-en="School Results Announced" data-ur="سکول کے نتائج">School Results Announced</h4>
+                        <p class="lang-text" data-en="Government High School achieved 92% pass rate. 15 students secured merit scholarships." data-ur="ہائی سکول نے 92% نتائج حاصل کیے۔">Government High School achieved 92% pass rate. 15 students secured merit scholarships.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image">🌾</div>
+                    <div class="news-content">
+                        <div class="news-date">05 Mar 2026</div>
+                        <h4 class="lang-text" data-en="Record Harvest Season" data-ur="بمپر فصل">Record Harvest Season</h4>
+                        <p class="lang-text" data-en="Wheat crop production exceeded targets. Modern techniques helped farmers achieve bumper yield." data-ur="گندم کی فصل بہت اچھی رہی۔">Wheat crop production exceeded targets. Modern techniques helped farmers achieve bumper yield.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image">💧</div>
+                    <div class="news-content">
+                        <div class="news-date">28 Feb 2026</div>
+                        <h4 class="lang-text" data-en="Water Supply Restored" data-ur="پانی کی سپلائی">Water Supply Restored</h4>
+                        <p class="lang-text" data-en="Canal water flow normalized. New tube wells installed for adequate supply." data-ur="نہری پانی معمول کے مطابق۔">Canal water flow normalized. New tube wells installed for adequate supply.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image">🏥</div>
+                    <div class="news-content">
+                        <div class="news-date">20 Feb 2026</div>
+                        <h4 class="lang-text" data-en="Health Facility Upgraded" data-ur="صحت کی سہولت">Health Facility Upgraded</h4>
+                        <p class="lang-text" data-en="BHU equipped with modern medical equipment. Free vaccination camp held for children." data-ur="صحت یونٹ میں نئی مشینیں۔">BHU equipped with modern medical equipment. Free vaccination camp held for children.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image">👥</div>
+                    <div class="news-content">
+                        <div class="news-date">10 Feb 2026</div>
+                        <h4 class="lang-text" data-en="Community Welfare Program" data-ur="برادری فلاح">Community Welfare Program</h4>
+                        <p class="lang-text" data-en="Village committee distributed aid to 150 families. Winter support packages provided." data-ur="150 خاندانوں کو سہائتہ دی گئی۔">Village committee distributed aid to 150 families. Winter support packages provided.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="lang-text" data-en="Get In Touch" data-ur="ہم سے رابطہ کریں">Get In Touch</h2>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4 class="lang-text" data-en="Location" data-ur="مقام">Location</h4>
+                            <p>Ghang Village, District Sheikhupura<br>Punjab, Pakistan 39020</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h4 class="lang-text" data-en="Email" data-ur="ای میل">Email</h4>
+                            <p>
+                                info@ghang.pk<br>
+                                invest@ghang.pk
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💬</div>
+                        <div>
+                            <h4 class="lang-text" data-en="Social Media" data-ur="سوشل میڈیا">Social Media</h4>
+                            <p>
+                                Facebook: @GhangVillage<br>
+                                Instagram: @GhangSheikhupura
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3 class="lang-text" data-en="Send Us a Message" data-ur="ہمیں پیغام بھیجیں">Send Us a Message</h3>
+                    <form onsubmit="handleContactForm(event)">
+                        <div class="form-group">
+                            <label class="lang-text" data-en="Full Name" data-ur="پوری نام">Full Name</label>
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="lang-text" data-en="Email Address" data-ur="ای میل">Email Address</label>
+                            <input type="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="lang-text" data-en="Phone Number" data-ur="فون نمبر">Phone Number</label>
+                            <input type="tel" placeholder="+92 3XX XXXXXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="lang-text" data-en="Subject" data-ur="موضوع">Subject</label>
+                            <input type="text" placeholder="Message subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="lang-text" data-en="Message" data-ur="پیغام">Message</label>
+                            <textarea placeholder="Your message..." rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary lang-text" style="width: 100%;" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 class="lang-text" data-en="About Village Ghang" data-ur="گاؤں گھنگ کے متعلق">About Village Ghang</h4>
+                <p style="color: white;" class="lang-text" data-en="A proud village in Sheikhupura District, celebrating culture, agriculture, and community progress." data-ur="شیخوپورہ میں ایک شاندار گاؤں جو ثقافت اور کھیتی کی ترقی میں یقین رکھتا ہے۔">A proud village in Sheikhupura District, celebrating culture, agriculture, and community progress.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="lang-text" data-en="Quick Links" data-ur="فوری روابط">Quick Links</h4>
+                <a href="#home" class="lang-text" data-en="Home" data-ur="ہوم">Home</a>
+                <a href="#about" class="lang-text" data-en="About" data-ur="تعارف">About</a>
+                <a href="#education" class="lang-text" data-en="Education" data-ur="تعلیم">Education</a>
+                <a href="#agriculture" class="lang-text" data-en="Agriculture" data-ur="زراعت">Agriculture</a>
+                <a href="#investment" class="lang-text" data-en="Investment" data-ur="سرمایہ کاری">Investment</a>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="lang-text" data-en="Services" data-ur="خدمات">Services</h4>
+                <a href="#infrastructure" class="lang-text" data-en="Infrastructure" data-ur="بنیادی ڈھانچے">Infrastructure</a>
+                <a href="#directory" class="lang-text" data-en="Directory" data-ur="فہرست">Directory</a>
+                <a href="#culture" class="lang-text" data-en="Culture" data-ur="ثقافت">Culture</a>
+                <a href="#contact" class="lang-text" data-en="Contact" data-ur="رابطہ">Contact</a>
+            </div>
+        </div>
+
+        <div class="social-links">
+            <a href="https://facebook.com" title="Facebook">f</a>
+            <a href="https://twitter.com" title="Twitter">𝕏</a>
+            <a href="https://youtube.com" title="YouTube">▶</a>
+        </div>
+
+        <div class="footer-bottom">
+            <p style="color: white;"><span class="lang-text" data-en="© 2026 Ghang Village, Sheikhupura. All rights reserved." data-ur="© 2026 گھنگ گاؤں، شیخوپورہ۔">© 2026 Ghang Village, Sheikhupura. All rights reserved.</span></p>
+            <p>
+                <span style="color: white;" class="lang-text" data-en="Designed with ❤️ for our community" data-ur="اپنی برادری کے لیے محبت سے">Designed with ❤️ for our community</span> | 
+                <a href="#" style="color: var(--accent-mustard); text-decoration: none;">
+                    <span class="lang-text" data-en="Privacy Policy" data-ur="نجی پالیسی">Privacy Policy</span>
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        let currentLanguage = 'en';
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'ur' : 'en';
+            document.body.classList.toggle('urdu', currentLanguage === 'ur');
+            updateAllText();
+            localStorage.setItem('ghang-language', currentLanguage);
+        }
+
+        function updateAllText() {
+            document.querySelectorAll('[data-en][data-ur]').forEach(elem => {
+                const enText = elem.getAttribute('data-en');
+                const urText = elem.getAttribute('data-ur');
+                if (!enText || !urText) return;
+                const display = currentLanguage === 'en' ? enText : urText;
+                if (elem.tagName === 'INPUT' || elem.tagName === 'TEXTAREA') {
+                    elem.placeholder = display;
+                } else {
+                    elem.innerHTML = display;
+                }
+            });
+            const btn = document.getElementById('langBtn');
+            if (btn) btn.textContent = currentLanguage === 'en' ? 'اردو' : 'English';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const saved = localStorage.getItem('ghang-language');
+            if (saved === 'ur') {
+                currentLanguage = 'en';
+                toggleLanguage();
+            }
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    const target = document.querySelector(href);
+                    if (href !== '#' && target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+
+        function filterDirectory(e, category) {
+            const cards = document.querySelectorAll('.business-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (e && e.target) e.target.closest('.filter-btn').classList.add('active');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function handleContactForm(e) {
+            e.preventDefault();
+            const msg = currentLanguage === 'en' 
+                ? '✓ Thank you for your message! We will get back to you soon.'
+                : '✓ آپ کے پیغام کے لیے شکریہ! ہم جلد آپ سے رابطہ کریں گے۔';
+            alert(msg);
+            e.target.reset();
+        }
+
+        function handleInvestorForm(e) {
+            e.preventDefault();
+            const msg = currentLanguage === 'en'
+                ? '✓ Thank you for your investment inquiry! We will contact you within 48 hours.'
+                : '✓ آپ کی سرمایہ کاری کی درخواست کے لیے شکریہ! ہم 48 گھنٹوں میں آپ سے رابطہ کریں گے۔';
+            alert(msg);
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
